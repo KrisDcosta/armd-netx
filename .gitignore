@@ -1,0 +1,11 @@
+*.h5
+*.hdf5
+*.pkl
+*.weights
+*.pt
+*.mat
+data/raw/
+data/processed/
+__pycache__/
+.DS_Store
+.ipynb_checkpoints/
