@@ -9,14 +9,14 @@ Deep learning pipeline for Automated Age-Related Macular Degeneration (ARMD) det
 | Model | Modality | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|---|
 | Custom CNN | OCT | 97.22% | 0.97 | 0.97 | 0.97 |
-| Ensemble (5-model) | OCT | 98.83% | 0.99 | 0.99 | 0.99 |
+| ARMD-NetX ensemble | OCT | 99.41% | 1.00 | 0.99 | 0.95 |
 | ResNet50 | Fundus | — | — | — | — |
 | DenseNet121 | Fundus | — | — | — | — |
 | EfficientNetB0 | Fundus | — | — | — | — |
 | MobileNetV3Large | Fundus | — | — | — | — |
 | Custom CNN | Fundus | — | — | — | — |
 
-Ensemble classifier (Custom CNN + ResNet50 + VGG16 + EfficientNetB0 + DenseNet121) with logistic regression meta-learner achieves **98.83% accuracy** and **AUC 0.9997** on the held-out OCT test set.
+Ensemble classifier (Custom CNN + ResNet50 + VGG16 + EfficientNetB0 + DenseNet121) with logistic regression meta-learner achieves **99.41% accuracy** and **AUC 0.9997** on the held-out OCT test set.
 
 ---
 
@@ -28,7 +28,7 @@ armd-netx/
 │   ├── 00_data_preparation.ipynb     # Dataset merging, format conversion, splits
 │   ├── 01_preprocessing.ipynb        # Fundus + OCT preprocessing pipeline
 │   ├── 02_oct_cnn.ipynb              # Custom CNN — 97.22% test accuracy
-│   └── 03_oct_ensemble.ipynb         # 5-model ensemble — 98.83% accuracy
+│   └── 03_oct_ensemble.ipynb         # 5-model ensemble — 99.41% accuracy
 ├── src/
 │   └── fundus_classification.py      # Transfer learning + GradCAM + ROC
 ├── paper/
@@ -85,9 +85,9 @@ Confusion Matrix: [[361, 10], [9, 303]]
 Soft-voting ensemble of 5 pretrained models fine-tuned on OCT data. Predictions aggregated via logistic regression meta-learner.
 
 ```
-Meta-Learner Accuracy: 98.83%
-Normal  — Precision: 0.99, Recall: 0.99, F1: 0.99
-ARMD    — Precision: 0.99, Recall: 0.99, F1: 0.99
+Meta-Learner Accuracy: 99.41%
+Normal  — Precision: 1.00, Recall: 0.99, F1: 0.95
+ARMD    — Precision: 1.00, Recall: 0.99, F1: 0.95
 ```
 
 ### Fundus Pipeline (`src/fundus_classification.py`)
@@ -113,7 +113,7 @@ Run notebooks in order: `00` → `01` → `02` → `03`
 
 ## Paper
 
-**Detection and Analysis of Retinal Disease via Deep Learning on OCT and Fundus Images**
+**ARMD-NetX: A Multi-Modal Ensemble Deep Learning Framework for Robust Detection of Age-Related Macular Degeneration**
 IEEE ICCCNT 2025 — Paper ID: ICCCNT_8849
 
 See [`paper/ICCCNT_8849.pdf`](paper/ICCCNT_8849.pdf)
@@ -126,7 +126,7 @@ If you use this work, please cite:
 
 ```bibtex
 @inproceedings{dcosta2025armdnetx,
-  title     = {Detection and Analysis of Retinal Disease via Deep Learning on OCT and Fundus Images},
+  title     = {ARMD-NetX: A Multi-Modal Ensemble Deep Learning Framework for Robust Detection of Age-Related Macular Degeneration},
   author    = {Dcosta, Kris and others},
   booktitle = {IEEE International Conference on Computing, Communication and Networking Technologies (ICCCNT)},
   year      = {2025}
