@@ -6,17 +6,33 @@ Deep learning pipeline for Automated Age-Related Macular Degeneration (ARMD) det
 
 ## Results
 
-| Model | Modality | Accuracy | Precision | Recall | F1 |
-|---|---|---|---|---|---|
-| Custom CNN | OCT | 97.22% | 0.97 | 0.97 | 0.97 |
-| ARMD-NetX ensemble | OCT | 99.41% | 1.00 | 0.99 | 0.95 |
-| ResNet50 | Fundus | — | — | — | — |
-| DenseNet121 | Fundus | — | — | — | — |
-| EfficientNetB0 | Fundus | — | — | — | — |
-| MobileNetV3Large | Fundus | — | — | — | — |
-| Custom CNN | Fundus | — | — | — | — |
+### OCT Images
 
-Ensemble classifier (Custom CNN + ResNet50 + VGG16 + EfficientNetB0 + DenseNet121) with logistic regression meta-learner achieves **99.41% accuracy** and **AUC 0.9997** on the held-out OCT test set.
+| Model | Accuracy | Precision | Recall | F1-Score | AUC |
+|---|---|---|---|---|---|
+| VGG16 | 99.27% | 99.38% | 99.07% | 99.22% | 0.9997 |
+| VGG19 | 97.66% | 98.12% | 96.91% | 97.51% | 0.9985 |
+| AlexNet | 98.10% | 97.85% | 98.15% | 97.99% | 0.9975 |
+| ResNet50 | 89.75% | 89.69% | 89.70% | 89.03% | 0.9612 |
+| LeNet5 | 95.20% | 95.60% | 93.83% | 94.71% | 0.9897 |
+| MobileNetV2 | 98.39% | 98.45% | 98.15% | 98.30% | 0.9991 |
+| Custom CNN | 99.31% | 99.11% | 99.37% | 99.24% | 0.9997 |
+| **ARMD-NetX** | **99.41%** | **100%** | **99.00%** | **95.00%** | **0.9997** |
+
+### Fundus Images
+
+| Model | Accuracy | Precision | Recall | F1-Score | AUC |
+|---|---|---|---|---|---|
+| VGG16 | 94.63% | 91.52% | 96.43% | 93.91% | 0.9836 |
+| VGG19 | 92.47% | 92.86% | 90.74% | 91.79% | 0.9781 |
+| AlexNet | 94.54% | 93.67% | 94.27% | 93.97% | 0.9869 |
+| ResNet50 | 81.90% | 83.57% | 74.52% | 78.78% | 0.8853 |
+| LeNet5 | 89.66% | 89.03% | 87.90% | 88.46% | 0.9491 |
+| MobileNetV2 | 93.10% | 92.36% | 92.36% | 92.36% | 0.9731 |
+| Custom CNN | 95.40% | 96.33% | 93.88% | 95.09% | 0.9871 |
+| **ARMD-NetX** | **97.70%** | **99.00%** | **97.00%** | **98.00%** | **0.9990** |
+
+ARMD-NetX ensemble (Custom CNN + ResNet50 + VGG16 + EfficientNetB0 + DenseNet121) with meta-learner soft voting achieves **99.41% accuracy / AUC 0.9997** on OCT and **97.70% accuracy / AUC 0.9990** on fundus images.
 
 ---
 
@@ -122,13 +138,15 @@ See [`paper/ICCCNT_8849.pdf`](paper/ICCCNT_8849.pdf)
 
 ## Citation
 
-If you use this work, please cite:
+If you use this dataset, please cite:
 
 ```bibtex
-@inproceedings{dcosta2025armdnetx,
-  title     = {ARMD-NetX: A Multi-Modal Ensemble Deep Learning Framework for Robust Detection of Age-Related Macular Degeneration},
-  author    = {Dcosta, Kris and others},
-  booktitle = {IEEE International Conference on Computing, Communication and Networking Technologies (ICCCNT)},
+@misc{saket_lad_bhavisha_chafekar_kris_dcosta_2025,
+  title     = {ARMD Combined Dataset (Fundus and OCT)},
+  url       = {https://www.kaggle.com/ds/7394927},
+  DOI       = {10.34740/KAGGLE/DS/7394927},
+  publisher = {Kaggle},
+  author    = {Saket Lad and Bhavisha Chafekar and Kris Dcosta},
   year      = {2025}
 }
 ```
